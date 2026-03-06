@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princesseti 👑</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-color: #050505;
+  --pink-accent: #ff69b4;
+  --text-color: #ffffff;
+}
+body, html {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background-color: var(--bg-color); color: var(--text-color);
+  font-family: 'Cairo', sans-serif; overflow-x: hidden; scroll-behavior: smooth;
+}
+
+/* الشاشات */
+.screen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center; transition: opacity 1s ease-in-out;
+  z-index: 10; background-color: var(--bg-color);
+}
+.hidden { opacity: 0; pointer-events: none; z-index: -1; }
+
+/* Intro */
+#intro-screen h1 {
+  font-size: 6rem; letter-spacing: 15px;
+  animation: cinematicPulse 4s ease-in-out forwards;
+  margin: 0;
+}
+.intro-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem; color: var(--pink-accent);
+  opacity: 0; transform: translateY(30px);
+  animation: fadeInNames 3s ease-in-out 1.5s forwards;
+  text-shadow: 0 0 20px rgba(255,105,180,0.6);
+  margin-top: -20px;
+}
+@keyframes cinematicPulse {
+  0% { transform: scale(0.5); opacity: 0; filter: blur(10px); }
+  40% { transform: scale(1.1); opacity: 1; filter: blur(0); text-shadow: 0 0 30px var(--pink-accent); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes fadeInNames {
+  0% { opacity: 0; transform: translateY(30px); }
+  50% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+/* الأزرار والمدخل */
+.btn {
+  background: transparent; color: var(--pink-accent);
+  border: 2px solid var(--pink-accent); padding: 15px 45px;
+  font-size: 1.5rem; margin: 15px; border-radius: 50px;
+  cursor: pointer; transition: 0.4s; font-family: 'Cairo';
+}
+.btn:hover { background: var(--pink-accent); color: white; box-shadow: 0 0 20px var(--pink-accent); }
+input[type="password"] {
+  padding: 15px; font-size: 1.8rem; border-radius: 15px;
+  border: none; text-align: center; margin-bottom: 25px; outline: none;
+  background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--pink-accent);
+}
+
+/* المحتوى الرئيسي */
+#main-screen {
+  display: none; position: relative; z-index: 1;
+  min-height: 100vh; padding: 60px 20px; text-align: center;
+}
+#star-canvas { position: absolute; top:0; left:0; width:100%; height:100%; z-index:-1; }
+
+.letter-s {
+  font-family: 'Great Vibes', cursive; font-size: 14rem;
+  color: var(--pink-accent); text-shadow: 0 0 40px var(--pink-accent);
+  animation: pulseS 2.5s infinite alternate; margin: 40px 0;
+}
+@keyframes pulseS { from { transform: scale(1); opacity:0.8;} to { transform: scale(1.1); opacity:1;} }
+
+.counter-container {
+  font-size: 1.4rem; margin: 30px 0; background: rgba(255,105,180,0.1);
+  padding: 25px; border-radius: 20px; border: 1px dashed var(--pink-accent);
+  display: inline-block; direction:ltr;
+}
+
+.poem {
+  font-family: 'Great Vibes', cursive; font-size: 3.2rem;
+  line-height:1.6; margin:60px auto; max-width:900px;
+  color:#fff; text-shadow:1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.gallery img {
+  width:280px; height:380px; object-fit:cover;
+  border-radius:20px; margin:15px; border:2px solid #222;
+  transition:0.6s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+.gallery img:hover { transform:scale(1.1) rotate(2deg); box-shadow:0 0 30px var(--pink-accent); }
+
+.secret-btn { font-size:5rem; cursor:pointer; margin-top:40px; display:inline-block; }
+.secret-message { display:none; font-family:'Great Vibes', cursive; font-size:2.8rem; color:var(--pink-accent); margin-top:25px; animation:fadeIn 1.5s forwards; }
+.heart { position: fixed; color: var(--pink-accent); pointer-events:auto; cursor:pointer; z-index:5; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div id="intro-screen" class="screen">
+  <h1>LOVE</h1>
+  <div class="intro-names">من Rayen إلى Princesseti 👑</div>
+</div>
+
+<div id="question-screen" class="screen hidden">
+  <h2 style="font-size: 3rem; margin-bottom: 20px;">Do you love me?</h2>
+  <div style="display:flex;">
+    <button class="btn" onclick="goToPassword()">نعم ❤️</button>
+    <button class="btn" onclick="goToPassword()">بكل تأكيد 💖</button>
+  </div>
+</div>
+
+<div id="password-screen" class="screen hidden">
+  <h2>أدخلي رمزنا السري "17"</h2>
+  <input type="password" id="pwd" placeholder="الرمز هنا..." autocomplete="off">
+  <button class="btn" onclick="checkPassword()">فتح عالمنا</button>
+  <p id="error-msg" style="color:#ff4d4d; display:none; margin-top:10px;">الرمز خاطئ يا أميرتي، حاولي مجدداً!</p>
+</div>
+
+<div id="main-screen">
+  <canvas id="star-canvas"></canvas>
+  <div class="letter-s">S</div>
+  <div class="counter-container">
+    <h3 style="font-family:'Cairo'; margin-bottom:10px;">حكايتنا بدأت منذ:</h3>
+    <div id="love-counter" style="font-weight:bold; color:var(--pink-accent);"></div>
+  </div>
+
+  <div class="poem" id="poem-text"></div>
+
+  <div class="gallery">
+    <img src="https://lh3.googleusercontent.com/cpCZn4mqGG06EFD0Q" alt="حب 1">
+    <img src="https://lh3.googleusercontent.com/cpCZn4mqGG06EFD0Q" alt="حب 2">
+    <img src="https://lh3.googleusercontent.com/cpCZn4mqGG06EFD0Q" alt="حب 3">
+  </div>
+
+  <div style="margin:50px 0;">
+    <h3 style="font-family:'Cairo';">لحننا الخاص 🎵</h3>
+    <iframe src="https://open.spotify.com/embed/track/2CTgoOTPl94mzkUvnYLzcf?si=ZMc-m8V-QAicbvk4AjF1KQ" width="350" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media" style="border-radius:12px;"></iframe>
+  </div>
+
+  <div style="margin-bottom:100px;">
+    <div class="secret-btn" onclick="revealSecret()">💌</div>
+    <p style="opacity:0.5;">(اضغطي 5 مرات لرؤية رسالتي السرية)</p>
+    <div id="secret-msg" class="secret-message">
+      "إلى أميرتي Princesseti، أنتِ أجمل ما حدث لـ Rayen.. أحبك للأبد"
+    </div>
+  </div>
+</div>
+
+<script>
+// الانترو
+setTimeout(()=>{ document.getElementById('intro-screen').classList.add('hidden'); document.getElementById('question-screen').classList.remove('hidden'); },5000);
+
+function goToPassword(){
+  document.getElementById('question-screen').classList.add('hidden');
+  document.getElementById('password-screen').classList.remove('hidden');
+}
+
+function checkPassword(){
+  if(document.getElementById('pwd').value==="17"){
+    document.getElementById('password-screen').classList.add('hidden');
+    document.getElementById('main-screen').style.display='block';
+    startCounter();
+    typeWriter();
+    startFallingHearts();
+    initStars();
+  }else{
+    document.getElementById('error-msg').style.display='block';
+  }
+}
+
+// عداد الحب
+function startCounter(){
+  const startDate=new Date("2026-02-17T00:00:00").getTime();
+  setInterval(()=>{
+    const now=new Date().getTime();
+    const diff=now-startDate;
+    const d=Math.floor(diff/(1000*60*60*24));
+    const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m=Math.floor((diff%(1000*60*60))/(1000*60));
+    const s=Math.floor((diff%(1000*60))/1000);
+    document.getElementById("love-counter").innerHTML=`${d} Days | ${h} Hours | ${m} Mins | ${s} Secs`;
+  },1000);
+}
+
+// كتابة القصيدة
+const poemContent="إلى من جعلت حياتي فيلماً جميلاً..\nبين النجوم رسمت اسمكِ S..\nوفي قلبي حفرتُ حبكِ للأبد.\nأنتِ الملكة في عالم Rayen.";
+let charIndex=0;
+function typeWriter(){
+  if(charIndex<poemContent.length){
+    let c=poemContent.charAt(charIndex);
+    document.getElementById("poem-text").innerHTML+=(c==='\\n'? "<br>":c);
+    charIndex++;
+    setTimeout(typeWriter,80);
+  }
+}
+
+// الرسالة السرية
+let clickCount=0;
+function revealSecret(){
+  clickCount++;
+  if(clickCount===5){
+    document.getElementById('secret-msg').style.display='block';
+    window.scrollTo(0,document.body.scrollHeight);
+  }
+}
+
+// القلوب المتساقطة
+function startFallingHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=["💖","💗","💕","🌹"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+15)+"px";
+    h.style.animationDuration=(Math.random()*3+3)+"s";
+    h.onclick=(e)=>{for(let i=0;i<6;i++) createMiniHeart(e.clientX,e.clientY); h.remove();};
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },450);
+}
+
+function createMiniHeart(x,y){
+  const m=document.createElement("div");
+  m.innerHTML="✨"; m.style.position="fixed";
+  m.style.left=x+"px"; m.style.top=y+"px";
+  m.style.transition="0.6s"; document.body.appendChild(m);
+  const tx=(Math.random()-0.5)*200; const ty=(Math.random()-0.5)*200;
+  requestAnimationFrame(()=>{m.style.transform=`translate(${tx}px,${ty}px) scale(0)`; m.style.opacity="0";});
+  setTimeout(()=>m.remove(),600);
+}
+
+// النجوم
+function initStars(){
+  const c=document.getElementById("star-canvas");
+  const ctx=c.getContext("2d");
+  c.width=window.innerWidth; c.height=window.innerHeight;
+  const stars=Array(150).fill().map(()=>({x:Math.random()*c.width, y:Math.random()*c.height, r:Math.random()*1.5, s:Math.random()*0.6}));
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle="#fff";
+    stars.forEach(s=>{
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+      s.y-=s.s; if(s.y<0) s.y=c.height;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
